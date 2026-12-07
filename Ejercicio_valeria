@@ -1,0 +1,48 @@
+# PROBLEMA 5 - MATRICES
+# Registrar las horas trabajadas por 4 recursos durante la semana.
+# Calcular el total de horas y clasificar la jornada laboral.
+
+# MATRIZ DE HORAS TRABAJADAS
+
+recursos = [
+    ["Ana", 8, 8, 8, 8, 8],
+    ["Carlos", 9, 9, 8, 9, 8],
+    ["Maria", 7, 8, 7, 8, 7],
+    ["Pedro", 10, 9, 9, 8, 8]
+]
+
+# FUNCION PARA CALCULAR Y CLASIFICAR LAS HORAS
+
+def calcular_jornada(recurso):
+
+    total_horas = 0
+
+    # Sumar las horas trabajadas de lunes a viernes
+    for dia in range(1, 6):
+        total_horas += recurso[dia]
+
+    # Clasificar la jornada laboral
+    if total_horas > 40:
+        jornada = "Sobretiempo"
+    else:
+        jornada = "Horario estandar"
+
+    return total_horas, jornada
+
+# MOSTRAR LOS RESULTADOS
+
+print("====================================")
+print("   REPORTE DE HORAS SEMANALES")
+print("====================================")
+
+for recurso in recursos:
+
+    total, jornada = calcular_jornada(recurso)
+
+    print("\nNombre del recurso:", recurso[0])
+    print("Total de horas trabajadas:", total)
+    print("Clasificacion de la jornada:", jornada)
+
+print("\n====================================")
+print("       FIN DEL REPORTE")
+print("====================================")
